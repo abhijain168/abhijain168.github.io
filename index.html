@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abhi Jain — Lead Data Scientist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #ffffff;
+      --surface: #f8f9fa;
+      --border: #e9ecef;
+      --text: #1a1a1a;
+      --muted: #6c757d;
+      --accent: #1d3557;
+      --accent-light: #457b9d;
+      --tag-bg: #eef2f7;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+      padding: 0 2rem;
+    }
+    nav ul {
+      max-width: 780px;
+      margin: 0 auto;
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+      height: 52px;
+      align-items: center;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      transition: color 0.15s;
+    }
+    nav a:hover { color: var(--accent); }
+
+    /* LAYOUT */
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 2rem 6rem;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 5rem 0 3.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero h1 {
+      font-size: 2.4rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+    .hero .title {
+      font-size: 1.05rem;
+      color: var(--muted);
+      font-weight: 400;
+      margin-bottom: 1.4rem;
+    }
+    .hero .summary {
+      font-size: 1rem;
+      color: #333;
+      max-width: 640px;
+      line-height: 1.75;
+      margin-bottom: 1.8rem;
+    }
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .contact-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 13px;
+      color: var(--accent-light);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+    .contact-links a:hover { color: var(--accent); }
+    .contact-links svg { width: 15px; height: 15px; }
+
+    /* SECTIONS */
+    section { padding: 3rem 0 0; }
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1.6rem;
+    }
+
+    /* SKILLS */
+    .skills-grid { display: flex; flex-direction: column; gap: 1rem; }
+    .skill-row { display: flex; gap: 1rem; align-items: baseline; }
+    .skill-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
+      min-width: 120px;
+      flex-shrink: 0;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tag {
+      background: var(--tag-bg);
+      color: #2d3748;
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 4px;
+      font-weight: 400;
+    }
+
+    /* EXPERIENCE */
+    .job { margin-bottom: 2.8rem; }
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      margin-bottom: 0.25rem;
+    }
+    .job-company {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .job-period {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 400;
+    }
+    .job-role {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    .project { margin-bottom: 1.5rem; }
+    .project-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: #2d3748;
+      margin-bottom: 0.4rem;
+    }
+    .project ul { padding-left: 1.1rem; }
+    .project li {
+      font-size: 14px;
+      color: #444;
+      line-height: 1.65;
+      margin-bottom: 0.25rem;
+    }
+
+    /* EDUCATION */
+    .edu-item { margin-bottom: 1.4rem; }
+    .edu-header {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+    }
+    .edu-school { font-weight: 600; color: var(--accent); font-size: 14px; }
+    .edu-year { font-size: 12px; color: var(--muted); }
+    .edu-degree { font-size: 13px; color: #555; margin-top: 0.2rem; }
+
+    /* AWARDS */
+    .award-group { margin-bottom: 1.4rem; }
+    .award-group-label { font-weight: 600; font-size: 13px; color: #2d3748; margin-bottom: 0.5rem; }
+    .award-group ul { padding-left: 1.1rem; }
+    .award-group li { font-size: 14px; color: #444; line-height: 1.65; margin-bottom: 0.25rem; }
+    .award-group a { color: var(--accent-light); text-decoration: none; }
+    .award-group a:hover { text-decoration: underline; }
+
+    /* DIVIDER */
+    .divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      margin-top: 4rem;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 1.8rem; }
+      .skill-row { flex-direction: column; gap: 0.3rem; }
+      .skill-label { min-width: unset; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#awards">Awards</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero" id="about">
+    <h1>Abhi Jain</h1>
+    <p class="title">Lead Data Scientist &middot; 9 Years of Experience</p>
+    <p class="summary">
+      Lead Data Scientist with experience across Gaming, Media, E-Commerce, and Performance Marketing.
+      Proficient in Machine Learning, Deep Learning, Statistical Modelling and Experimentation.
+      Led data science solutions for User Growth, Attribution, Personalization, Forecasting and Uplift Modeling
+      while managing a team of 5 data scientists and partnering with senior leadership to drive impactful, data-driven outcomes.
+    </p>
+    <div class="contact-links">
+      <a href="mailto:abhijain168@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+        abhijain168@gmail.com
+      </a>
+      <a href="https://www.linkedin.com/in/abhi-jain-a4541076/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+      <a href="tel:+919503372399">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.9a16 16 0 0 0 6.08 6.08l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        +91-9503372399
+      </a>
+      <a href="https://github.com/abhijain168" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        GitHub
+      </a>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <p class="section-label">Skills</p>
+    <div class="skills-grid">
+      <div class="skill-row">
+        <span class="skill-label">ML / AI</span>
+        <div class="tags">
+          <span class="tag">Deep Learning</span>
+          <span class="tag">Time Series Forecasting</span>
+          <span class="tag">Causal Inference</span>
+          <span class="tag">Churn & LTV Prediction</span>
+          <span class="tag">Recommendation Systems</span>
+          <span class="tag">A/B Testing</span>
+          <span class="tag">Uplift Modeling</span>
+          <span class="tag">Bandits</span>
+          <span class="tag">Predictive Modeling</span>
+          <span class="tag">Optimization</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <span class="skill-label">Tech Stack</span>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">SQL</span>
+          <span class="tag">PySpark</span>
+          <span class="tag">TensorFlow</span>
+          <span class="tag">Keras</span>
+          <span class="tag">PyTorch</span>
+          <span class="tag">XGBoost</span>
+          <span class="tag">Scikit-learn</span>
+          <span class="tag">SHAP</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <span class="skill-label">Platforms</span>
+        <div class="tags">
+          <span class="tag">AWS</span>
+          <span class="tag">MLOps</span>
+          <span class="tag">Databricks</span>
+          <span class="tag">Truefoundry</span>
+          <span class="tag">Docker</span>
+          <span class="tag">Git</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <span class="skill-label">Advanced</span>
+        <div class="tags">
+          <span class="tag">Agentic AI</span>
+          <span class="tag">Large Language Models</span>
+          <span class="tag">Marketing Mix Models</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <p class="section-label">Experience</p>
+
+    <div class="job">
+      <div class="job-header">
+        <span class="job-company">Games24x7 Pvt Ltd</span>
+        <span class="job-period">July 2020 – Oct 2025</span>
+      </div>
+      <div class="job-role">Lead Data Scientist</div>
+
+      <div class="project">
+        <p class="project-name">Deposit Tile Personalization</p>
+        <ul>
+          <li>Led personalization on the Deposit Page for new users, increasing conversion rate by ~10% and deposit amounts by ~8%</li>
+          <li>Built Contextual Bandit models (SquareCB) for reward maximization and XGBoost models for user conversion prediction</li>
+          <li>Deployed end-to-end ML pipeline with real-time inference, low latency serving, and integrated performance monitoring</li>
+          <li>Designed and executed A/B experiments to validate model impact and guide iterative improvements</li>
+        </ul>
+      </div>
+
+      <div class="project">
+        <p class="project-name">Revenue Forecasting</p>
+        <ul>
+          <li>Led development of Revenue & Liquidity Forecasting models for RummyCircle business ($500M+ annually)</li>
+          <li>Built hierarchical forecasting models with reconciliation to generate forecasts for multiple cohorts</li>
+          <li>Implemented advanced time-series models — Prophet, Neural Prophet & Temporal Fusion Transformers</li>
+          <li>Deployed a batch-mode pipeline on Databricks with dashboards to monitor business performance trends</li>
+        </ul>
+      </div>
+
+      <div class="project">
+        <p class="project-name">Predicting User Engagement</p>
+        <ul>
+          <li>Developed XGBoost model to predict user-engagement trends using gameplay, transactional, and in-app data</li>
+          <li>Integrated SHAP for interpretability, enabling root-cause analysis of engagement changes and identification of high-impact revenue drivers</li>
+          <li>Leveraged model scores for marketing campaigns, LTV prediction, and churn prediction</li>
+        </ul>
+      </div>
+
+      <div class="project">
+        <p class="project-name">Break-Even Period (BEP) Prediction</p>
+        <ul>
+          <li>Developed a forecasting framework to estimate break-even timelines for newly acquired users</li>
+          <li>Formulated as a chained-regression problem, achieving ~40% uplift over the prior analytics-based approach</li>
+          <li>Built an end-to-end system incorporating Acquisition and Retention Spends for Annual Planning scenario generation</li>
+        </ul>
+      </div>
+
+      <div class="project">
+        <p class="project-name">Marketing Mix Models</p>
+        <ul>
+          <li>Led development of prescriptive Marketing Mix Models using Neural Networks, Optimization & Shapley algorithms</li>
+          <li>Built Multi-Touch Attribution (Markov Chains) and Organic Attribution frameworks, covering ~50% of user base</li>
+          <li>Enabled data-driven planning for 20+ channel managers; improved planning accuracy by 9% across geographies</li>
+        </ul>
+      </div>
+
+      <div class="project">
+        <p class="project-name">WhatsApp Remarketing</p>
+        <ul>
+          <li>Developed Conversion Probability and Uplift models using Causal Modeling (T-learner) for unconverted users</li>
+          <li>Achieved 35% reduction in Customer Acquisition Costs on WhatsApp remarketing campaigns</li>
+        </ul>
+      </div>
+
+      <div class="project">
+        <p class="project-name">Agentic AI based RCA Tool</p>
+        <ul>
+          <li>Built an Agentic AI-driven RCA tool to diagnose revenue drops through iterative exploration and Chain-of-Thought prompting</li>
+          <li>Orchestrated multiple tools (query generation, execution, summarization, analysis) under an LLM-based agent framework</li>
+          <li>Accelerated root-cause discovery 5× vs manual analysis, reducing time-to-resolution and minimizing revenue leakage</li>
+        </ul>
+      </div>
+    </div>
+
+    <hr class="divider" />
+
+    <div class="job" style="padding-top:2rem">
+      <div class="job-header">
+        <span class="job-company">Viacom18</span>
+        <span class="job-period">April 2019 – July 2020</span>
+      </div>
+      <div class="job-role">Data Scientist</div>
+
+      <div class="project">
+        <p class="project-name">Maximizing Ad Viewership</p>
+        <ul>
+          <li>Designed Ad-Scheduling frameworks for TV shows to maximize viewership during ad-breaks</li>
+          <li>Built regression models to predict viewership and suggest optimal timings of ad-slots</li>
+          <li>Resulted in a 9% average increase in ad-viewership and 5% increase in channel revenues</li>
+        </ul>
+      </div>
+
+      <div class="project">
+        <p class="project-name">Sales Demand Forecasting</p>
+        <ul>
+          <li>Built model for advertiser demand prediction on TV channels, enabling better budget planning</li>
+        </ul>
+      </div>
+    </div>
+
+    <hr class="divider" />
+
+    <div class="job" style="padding-top:2rem">
+      <div class="job-header">
+        <span class="job-company">Amazon</span>
+        <span class="job-period">Oct 2018 – April 2019</span>
+      </div>
+      <div class="job-role">Capacity Optimization Analyst (Intern)</div>
+
+      <div class="project">
+        <ul>
+          <li>Built an Override Tool for demand forecasting models across 5+ countries at Amazon's Worldwide Customer Service Team</li>
+          <li>Enabled automatic re-calculation and updates of forecasts for 1100+ cohorts, reducing manual efforts by 75%</li>
+          <li>Developed backend algorithms in Python; designed Product Flow Diagrams & interactive UI wireframes</li>
+        </ul>
+      </div>
+    </div>
+
+    <hr class="divider" />
+
+    <div class="job" style="padding-top:2rem">
+      <div class="job-header">
+        <span class="job-company">MiQ (formerly Media iQ Digital)</span>
+        <span class="job-period">July 2015 – April 2017</span>
+      </div>
+      <div class="job-role">Campaign Analyst</div>
+
+      <div class="project">
+        <ul>
+          <li>Managed 250+ programmatic ad campaigns across business domains to improve acquisition metrics for clients</li>
+          <li>Managed monthly budgets of £500K–£1.5M; delivered 70+ actionable brand and user insights to clients</li>
+          <li>Developed Regression Models to predict conversions and recommend budgets for upcoming campaigns</li>
+          <li>Consistently generated 25% margin on budgets as revenue while ensuring client retention</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <p class="section-label">Education</p>
+
+    <div class="edu-item">
+      <div class="edu-header">
+        <span class="edu-school">IIM Calcutta · IIT Kharagpur · ISI Kolkata</span>
+        <span class="edu-year">2017 – 2019</span>
+      </div>
+      <p class="edu-degree">Post Graduate Diploma in Business Analytics</p>
+    </div>
+
+    <div class="edu-item">
+      <div class="edu-header">
+        <span class="edu-school">BITS Pilani, Goa Campus</span>
+        <span class="edu-year">2011 – 2015</span>
+      </div>
+      <p class="edu-degree">B.E. (Hons) – Electronics and Instrumentation Engineering</p>
+    </div>
+  </section>
+
+  <!-- AWARDS -->
+  <section id="awards">
+    <p class="section-label">Awards & Achievements</p>
+
+    <div class="award-group">
+      <p class="award-group-label">Data Science Competitions</p>
+      <ul>
+        <li>Ranked 1st, won ₹1,50,000 in Hackathon organized by NPCI to promote digital payments in rural India (2018)</li>
+        <li>AIR 5, World Rank 47 in International Data Science Game on Bond Recommendation by BNP Paribas (2018)</li>
+        <li>Awarded CBSE Merit Certificate for being among top 0.1% at National Level in Class X Science</li>
+      </ul>
+    </div>
+
+    <div class="award-group">
+      <p class="award-group-label">Publications</p>
+      <ul>
+        <li>Published Business Case Study: "Deodorant Wars in India: Revival Challenge for Axe" (IIMC-CRC-2019-05)</li>
+        <li><a href="https://medium.com" target="_blank" rel="noopener">How we tackled FB Prophet's monthly seasonality issue</a> — Medium Blog</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  &copy; 2026 Abhi Jain
+</footer>
+
+</script>
+</body>
+</html>
